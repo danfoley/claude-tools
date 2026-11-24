@@ -1,7 +1,7 @@
 # claude-tools
 
 [![tests](https://github.com/danfoley/claude-tools/actions/workflows/tests.yml/badge.svg)](https://github.com/danfoley/claude-tools/actions/workflows/tests.yml)
-[![understand-first version](https://img.shields.io/badge/understand--first-0.14.5-blue)](understand-first/README.md)
+[![understand-first version](https://img.shields.io/badge/understand--first-0.15.0-blue)](understand-first/README.md)
 
 A Claude Code plugin marketplace.
 

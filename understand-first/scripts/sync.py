@@ -6,6 +6,7 @@ import time
 from collections.abc import Callable
 from pathlib import Path
 
+from plugin_switch import is_off
 from storage import (
     BackendUnavailableError,
     Sync,
@@ -27,6 +28,7 @@ PULL_TIMEOUT_SECONDS = 15
 EXIT_OK = 0
 EXIT_NEEDS_ATTENTION = 2
 EXIT_BACKEND_UNREACHABLE = 3
+HOOK_ACTIONS = {"tick", "push"}
 USAGE = "usage: sync.py pull | push | tick | backup | status | disable | configure <backend> [setting=value ...]"
 CONFIGURE_USAGE = "usage: sync.py configure <backend> [setting=value ...]"
 
@@ -37,6 +39,8 @@ class UsageError(Exception):
 
 def main(arguments: list[str], data_dir: Path) -> int:
     action, options = (arguments[0], arguments[1:]) if arguments else ("", [])
+    if action in HOOK_ACTIONS and is_off(data_dir):
+        return EXIT_OK
     command = commands(data_dir, options).get(action)
     if command is None:
         print(USAGE)

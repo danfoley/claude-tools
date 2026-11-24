@@ -33,6 +33,10 @@ class StatuslineTest(unittest.TestCase):
     def test_stage_without_a_space_is_read(self):
         self.assertEqual(self.status_line(b"stage:2\n"), "[understand:stage 2]")
 
+    def test_nothing_is_printed_while_the_plugin_is_off(self):
+        (self.data / "off").touch()
+        self.assertEqual(self.status_line(b"stage: 3\n"), "")
+
     def test_a_missing_ledger_prints_nothing(self):
         self.assertEqual(self.status_line(None), "")
 

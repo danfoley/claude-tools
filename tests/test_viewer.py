@@ -295,6 +295,22 @@ class ViewerTest(unittest.TestCase):
             [("dial-down", "PHP"), ("setting-changed", "Rust")],
         )
 
+    def plugin_is_reported_off(self):
+        return json.loads(self.request("GET", "/api/state")[1])["pluginOff"]
+
+    def test_the_plugin_switch_is_off_by_default_and_reported_in_the_state(self):
+        self.assertFalse(self.plugin_is_reported_off())
+
+    def test_turning_the_plugin_off_and_on_from_the_page_is_reported_and_logged(self):
+        self.assertEqual(self.act({"action": "plugin-off"})[0], 200)
+        self.assertTrue(self.plugin_is_reported_off())
+        self.assertEqual(self.act({"action": "plugin-on"})[0], 200)
+        self.assertFalse(self.plugin_is_reported_off())
+        self.assertEqual(
+            [(event["event"], event["note"]) for event in self.logged_events()[-2:]],
+            [("setting-changed", "plugin off"), ("setting-changed", "plugin on")],
+        )
+
     def test_the_concepts_do_not_change_when_a_language_is_added(self):
         before = json.loads(self.request("GET", "/api/state")[1])["concepts"]
         self.act({"action": "add-language", "language": "Rust"})

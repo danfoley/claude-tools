@@ -143,6 +143,10 @@ announce_startup() {
   fi
 }
 
+plugin_is_off() {
+  [ -e "${data_dir}/off" ]
+}
+
 is_compaction() {
   case "$hook_input" in
     *'"source"'*'"compact"'*) return 0 ;;
@@ -162,6 +166,11 @@ update_notice=""
 status_line=""
 hook_input=""
 IFS= read -r -t 2 -d '' hook_input || true
+
+if plugin_is_off; then
+  start_viewer
+  exit 0
+fi
 
 pull_from_storage
 migrate_ledger

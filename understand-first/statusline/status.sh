@@ -4,6 +4,7 @@ ledger="${data_dir}/ledger.md"
 byte_order_mark="$(printf '\357\273\277')"
 carriage_return="$(printf '\r')"
 
+[ ! -e "${data_dir}/off" ] || exit 0
 [ -r "$ledger" ] || exit 0
 
 while IFS= read -r line || [ -n "$line" ]; do

@@ -1039,6 +1039,18 @@
     );
   }
 
+  function pluginSwitchSettings() {
+    var turnOff = !state.pluginOff;
+    return el('div', { 'class': 'card' },
+      el('h2', { text: 'Turn understand-first off' }),
+      el('div', { text: 'understand-first is ' + (turnOff ? 'on' : 'off') + '.' }),
+      el('div', { 'class': 'muted', text: turnOff
+        ? 'Off means no rules, gates, reminders or syncing from the next session. This page stays up so you can turn it back on.'
+        : 'Nothing is loaded and nothing reminds you. Turn it on and it is back from the next session.' }),
+      el('div', { 'class': 'controls' }, el('button', { onclick: function () { post({ action: turnOff ? 'plugin-off' : 'plugin-on' }); } }, turnOff ? 'Turn off' : 'Turn on'))
+    );
+  }
+
   function resetControls(container) {
     replaceChildren(container, [el('button', { 'class': 'danger', onclick: function () { askToConfirmReset(container); } }, 'Reset to stage 1')]);
   }
@@ -1070,15 +1082,15 @@
   }
 
   function renderSettings() {
-    var key = JSON.stringify([state.hasLedger, state.stage, state.stageSince, state.language, state.statsMode, state.dial, state.storage]);
+    var key = JSON.stringify([state.hasLedger, state.stage, state.stageSince, state.language, state.statsMode, state.pluginOff, state.dial, state.storage]);
     if (key === shownSettings) return;
     shownSettings = key;
     var root = document.getElementById('settings');
     if (!state.hasLedger) {
-      replaceChildren(root, [storageSettings(), el('div', { 'class': 'card' }, el('div', { text: 'No ledger yet. The first understand-first session creates it.' }))]);
+      replaceChildren(root, [pluginSwitchSettings(), storageSettings(), el('div', { 'class': 'card' }, el('div', { text: 'No ledger yet. The first understand-first session creates it.' }))]);
       return;
     }
-    replaceChildren(root, [storageSettings(), stageSettings(), languageSettings(), modeSettings(), skipSettings(), resetSettings()]);
+    replaceChildren(root, [pluginSwitchSettings(), storageSettings(), stageSettings(), languageSettings(), modeSettings(), skipSettings(), resetSettings()]);
   }
 
   function renderDocs() {

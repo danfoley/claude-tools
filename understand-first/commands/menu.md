@@ -1,6 +1,6 @@
 ---
 description: Show your understand-first stats, change settings, or control the live viewer
-argument-hint: "[settings | recent [search words] | stats [days] | stage <n> | skip | reset | language <name> | add <language> | dial <language> | viewer on|off|open|stop|status | mode dashboard|terminal | dashboard | page]"
+argument-hint: "[settings | recent [search words] | stats [days] | stage <n> | skip | reset | language <name> | add <language> | dial <language> | viewer on|off|open|stop|status | off | on | mode dashboard|terminal | dashboard | page]"
 ---
 
 Show the learner their understand-first stats first; settings are a separate screen. Looking at stats is not a learning event, so the stats views only read data. Changing a setting writes only the ledger header lines (never a concept entry) and appends one line to the event log, and it is done through the plugin's own script (`viewer.py act`), except `viewer on|off`, which has no action and changes only the `viewer:` header line with a targeted Edit. Never rewrite the files.
@@ -16,7 +16,7 @@ Script: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/viewer.py"`, called below as `vi
 - No argument or `stats [days]`: Stats.
 - `settings`: Settings.
 - `recent [search words]`: Recent.
-- `stage <n>`, `skip`, `reset`, `language <name>`, `add <language>`, `dial <language>`: Change a setting.
+- `stage <n>`, `skip`, `reset`, `language <name>`, `add <language>`, `dial <language>`, `off`, `on`: Change a setting.
 - `viewer on|off|open|stop|status`: Viewer.
 - `mode dashboard`, `mode terminal`, `dashboard`, `page`: the hosted dashboard, which is opt-in. Follow Mode and Publish below.
 
@@ -66,6 +66,8 @@ Run `viewer.py act '<json>'` with the matching request and report its one-line a
 - `language <name>`: `{"action": "set-language", "language": "<name>"}`
 - `add <language>`: `{"action": "add-language", "language": "<language>"}`
 - `dial <language>`: `{"action": "dial-down", "language": "<language>"}`
+- `off`: `{"action": "plugin-off"}`. From the next session understand-first loads no rules, gates, reminders or syncing, and never asks to be turned back on. The live viewer keeps running so it can be turned on from its settings screen. Tell the learner this plugin's rules still apply in this conversation until they say to stop.
+- `on`: `{"action": "plugin-on"}`. It is back from the next session.
 
 ### Viewer
 

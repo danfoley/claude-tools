@@ -14,6 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from ledger_parse import DIAL_LINE, header_end, parse_header, parse_ledger
+from plugin_switch import is_off, turn_off, turn_on
 from storage import BackendUnavailableError
 from storage.backups import Backups
 from storage.local_folder import LocalFolder
@@ -171,6 +172,7 @@ def build_state(directory):
         "stageSince": header.get("stage-since", ""),
         "language": header.get("primary-language", ""),
         "statsMode": header.get("stats-mode", "terminal"),
+        "pluginOff": is_off(directory),
         "dial": ledger["dial"],
         "concepts": ledger["concepts"],
         "work": parse_work(read_text(directory / "work.md")),
@@ -335,6 +337,18 @@ def stats_mode_dashboard(directory, request):
     return "Hosted dashboard publishing is on."
 
 
+def plugin_off(directory, request):
+    turn_off(directory)
+    log_event(directory, "setting-changed", "learner request via the viewer", "plugin off")
+    return "understand-first is off from the next session. This page stays up so you can turn it back on."
+
+
+def plugin_on(directory, request):
+    turn_on(directory)
+    log_event(directory, "setting-changed", "learner request via the viewer", "plugin on")
+    return "understand-first is on again from the next session."
+
+
 def skip_gates(directory, request):
     log_event(directory, "gates-skipped", "learner request via the viewer", "skip the gates for the next task")
     return (
@@ -386,6 +400,8 @@ ACTIONS = {
     "stats-mode-terminal": stats_mode_terminal,
     "stats-mode-dashboard": stats_mode_dashboard,
     "skip-gates": skip_gates,
+    "plugin-off": plugin_off,
+    "plugin-on": plugin_on,
 }
 COMMAND_LINE_ONLY = {"stats-mode-dashboard"}
 

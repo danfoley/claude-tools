@@ -1,3 +1,6 @@
+## 0.15.0
+- New off switch: turn understand-first off completely without disabling the plugin, from the Settings screen in the viewer or with `/understand-first:menu off`. While off it loads no rules or skill context, shows no status line or update notice, syncs nothing, and never asks you to turn it back on. The viewer keeps running so you can turn it on again there, or with `/understand-first:menu on`. The switch takes effect from the next session.
+
 ## 0.14.5
 - The session start hook no longer exits when the status line script is missing on bash 5.2 (Ubuntu 24.04), which made the hook-version tests fail on GitHub but pass on a Mac.
 
